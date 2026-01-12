@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { MainLayout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { ClipboardCheck, BookOpen, Users, ArrowRight } from "lucide-react";
+import { ClipboardCheck, BookOpen, Users, ArrowRight, Brain } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -15,6 +15,12 @@ const features = [
     title: "ADHD 검사",
     description: "간단한 자가진단으로 ADHD 증상을 확인해보세요",
     href: "/screening",
+  },
+  {
+    icon: Brain,
+    title: "미니 테스트",
+    description: "집중력과 실행 기능을 평가하는 간단한 테스트",
+    href: "/minitest",
   },
   {
     icon: BookOpen,
@@ -93,8 +99,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="w-full max-w-4xl">
-          <div className="grid gap-4 md:grid-cols-3">
+        <section className="w-full max-w-5xl">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {features.map((feature) => {
               const isScreening = feature.href === "/screening";
 
