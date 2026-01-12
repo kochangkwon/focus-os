@@ -22,7 +22,7 @@ use following libraries for specific functionalities:
 3. `@tanstack/react-query`: For server state management.
 4. `zustand`: For lightweight global state management.
 5. `react-use`: For commonly needed React hooks.
-6. `es-toolkit`: For robust utility functions.
+6. `es-toolkit`: For robust utility functions. 
 7. `lucide-react`: For customizable icons.
 8. `zod`: For schema validation and data integrity.
 9. `shadcn-ui`: For pre-built accessible UI components.
