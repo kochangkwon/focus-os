@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -28,6 +28,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -50,21 +51,31 @@ export default function LoginPage() {
     });
 
     if (error) {
-      setError("이메일 또는 비밀번호가 올바르지 않습니다");
+      if (error.message === "Email not confirmed") {
+        setError("이메일 인증이 완료되지 않았습니다. 이메일을 확인해주세요.");
+      } else if (error.message === "Invalid login credentials") {
+        setError("이메일 또는 비밀번호가 올바르지 않습니다");
+      } else {
+        setError(error.message);
+      }
       setIsLoading(false);
       return;
     }
 
-    router.push("/");
+    const redirectTo = searchParams.get("redirect") || "/";
+    router.push(redirectTo);
     router.refresh();
   }
 
   async function handleOAuthLogin(provider: "google" | "github") {
     const supabase = createClient();
+    const redirectTo = searchParams.get("redirect") || "/";
+    const callbackUrl = `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirectTo)}`;
+
     await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: callbackUrl,
       },
     });
   }

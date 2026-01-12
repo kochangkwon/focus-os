@@ -4,6 +4,10 @@ import Link from "next/link";
 import { MainLayout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { ClipboardCheck, BookOpen, Users, ArrowRight } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { User } from "@supabase/supabase-js";
 
 const features = [
   {
@@ -27,6 +31,34 @@ const features = [
 ];
 
 export default function HomePage() {
+  const [user, setUser] = useState<User | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  function handleScreeningClick(e: React.MouseEvent) {
+    e.preventDefault();
+    if (!user) {
+      router.push("/login?redirect=/screening");
+    } else {
+      router.push("/screening");
+    }
+  }
+
   return (
     <MainLayout>
       <div className="flex flex-col items-center space-y-12 py-8">
@@ -43,14 +75,12 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
             <Button
-              asChild
               size="lg"
-              className="rounded-xl py-6 text-lg font-semibold transition-all duration-200"
+              onClick={handleScreeningClick}
+              className="rounded-xl py-6 text-lg font-semibold text-black transition-all duration-200"
             >
-              <Link href="/screening">
-                검사 시작하기
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
+              검사 시작하기
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button
               asChild
@@ -65,25 +95,86 @@ export default function HomePage() {
 
         <section className="w-full max-w-4xl">
           <div className="grid gap-4 md:grid-cols-3">
-            {features.map((feature) => (
-              <Link key={feature.href} href={feature.href}>
-                <div className="h-full bg-card border border-border rounded-2xl p-6 transition-all duration-200 hover:border-primary hover:shadow-sm cursor-pointer">
-                  <feature.icon className="h-10 w-10 text-primary mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">
-                    {feature.title}
-                  </h3>
-                  <p className="text-muted-foreground text-base mb-4">
-                    {feature.description}
-                  </p>
-                  <span className="text-base text-primary font-medium flex items-center">
-                    자세히 보기
-                    <ArrowRight className="ml-1 h-4 w-4" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {features.map((feature) => {
+              const isScreening = feature.href === "/screening";
+
+              if (isScreening) {
+                return (
+                  <div
+                    key={feature.href}
+                    onClick={handleScreeningClick}
+                    className="h-full bg-card border border-border rounded-2xl p-6 transition-all duration-200 hover:border-primary hover:shadow-sm cursor-pointer"
+                  >
+                    <feature.icon className="h-10 w-10 text-primary mb-4" />
+                    <h3 className="text-lg font-semibold mb-2">
+                      {feature.title}
+                    </h3>
+                    <p className="text-muted-foreground text-base mb-4">
+                      {feature.description}
+                    </p>
+                    <span className="text-base text-primary font-medium flex items-center">
+                      자세히 보기
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </span>
+                  </div>
+                );
+              }
+
+              return (
+                <Link key={feature.href} href={feature.href}>
+                  <div className="h-full bg-card border border-border rounded-2xl p-6 transition-all duration-200 hover:border-primary hover:shadow-sm cursor-pointer">
+                    <feature.icon className="h-10 w-10 text-primary mb-4" />
+                    <h3 className="text-lg font-semibold mb-2">
+                      {feature.title}
+                    </h3>
+                    <p className="text-muted-foreground text-base mb-4">
+                      {feature.description}
+                    </p>
+                    <span className="text-base text-primary font-medium flex items-center">
+                      자세히 보기
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
+
+        {!user && (
+          <section className="w-full max-w-2xl">
+            <div className="bg-primary-muted border border-primary rounded-2xl p-8 text-center space-y-4">
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">
+                지금 회원가입하고 시작하세요
+              </h2>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                검사 결과를 저장하고, 커뮤니티에 참여하며
+                <br className="hidden sm:block" />
+                지속적인 관리를 받아보세요
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-xl py-6 text-lg font-semibold text-black transition-all duration-200"
+                >
+                  <Link href="/signup">
+                    무료로 시작하기
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="rounded-xl py-6 text-lg bg-white"
+                >
+                  <Link href="/login">이미 계정이 있으신가요?</Link>
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
       </div>
     </MainLayout>
   );

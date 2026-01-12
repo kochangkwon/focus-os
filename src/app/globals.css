@@ -36,6 +36,11 @@
     --success: 142 71% 45%; /* #22C55E */
     --warning: 38 92% 50%; /* #F59E0B */
 
+    /* Text colors */
+    --text-primary: 221 39% 11%; /* #1F2937 (gray-800) */
+    --text-secondary: 220 9% 46%; /* #6B7280 (gray-500) */
+    --text-muted: 218 11% 65%; /* #9CA3AF (gray-400) */
+
     --border: 220 13% 91%; /* #E5E7EB */
     --input: 220 13% 91%;
     --ring: 51 100% 50%;
@@ -74,6 +79,11 @@
     --success: 142 71% 45%;
     --warning: 38 92% 50%;
 
+    /* Text colors (dark mode) */
+    --text-primary: 213 31% 91%;
+    --text-secondary: 215 20% 65%;
+    --text-muted: 215 14% 50%;
+
     --border: 223 47% 18%;
     --input: 223 47% 18%;
     --ring: 51 100% 50%;
@@ -101,9 +111,9 @@
     @apply max-w-sm bg-white rounded-2xl px-4 py-3 shadow-sm border border-border;
   }
 
-  /* Primary button (ADHD-friendly) */
+  /* Primary button (ADHD-friendly) - 가이드라인: text-black */
   .btn-primary {
-    @apply w-full bg-primary text-primary-foreground text-lg py-3 rounded-xl font-semibold
+    @apply w-full bg-primary text-black text-lg py-3 rounded-xl font-semibold
            hover:bg-primary-hover transition-all duration-200 ease-out;
   }
 

@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import type { User } from "@supabase/supabase-js";
 
 const navItems = [
   { href: "/", label: "홈" },
@@ -25,6 +26,23 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   async function handleLogout() {
     const supabase = createClient();
@@ -58,14 +76,34 @@ export function Header() {
         </nav>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleLogout}
-            className="hidden md:inline-flex text-muted-foreground hover:text-foreground"
-          >
-            로그아웃
-          </Button>
+          {user ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleLogout}
+              className="hidden md:inline-flex text-muted-foreground hover:text-foreground"
+            >
+              로그아웃
+            </Button>
+          ) : (
+            <div className="hidden md:flex items-center space-x-2">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <Link href="/login">로그인</Link>
+              </Button>
+              <Button
+                asChild
+                size="sm"
+                className="bg-primary hover:bg-primary-hover text-black rounded-xl"
+              >
+                <Link href="/signup">회원가입</Link>
+              </Button>
+            </div>
+          )}
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild className="md:hidden">
@@ -90,16 +128,38 @@ export function Header() {
                     {item.label}
                   </Link>
                 ))}
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    handleLogout();
-                    setOpen(false);
-                  }}
-                  className="mt-4 rounded-xl"
-                >
-                  로그아웃
-                </Button>
+                {user ? (
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      handleLogout();
+                      setOpen(false);
+                    }}
+                    className="mt-4 rounded-xl"
+                  >
+                    로그아웃
+                  </Button>
+                ) : (
+                  <div className="flex flex-col space-y-2 mt-4">
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="rounded-xl"
+                    >
+                      <Link href="/login" onClick={() => setOpen(false)}>
+                        로그인
+                      </Link>
+                    </Button>
+                    <Button
+                      asChild
+                      className="bg-primary hover:bg-primary-hover text-black rounded-xl"
+                    >
+                      <Link href="/signup" onClick={() => setOpen(false)}>
+                        회원가입
+                      </Link>
+                    </Button>
+                  </div>
+                )}
               </nav>
             </SheetContent>
           </Sheet>

@@ -43,6 +43,7 @@ export default function SignupPage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const form = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
@@ -60,7 +61,7 @@ export default function SignupPage() {
     setError(null);
 
     const supabase = createClient();
-    const { error } = await supabase.auth.signUp({
+    const { error, data } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
       options: {
@@ -70,6 +71,13 @@ export default function SignupPage() {
 
     if (error) {
       setError(error.message);
+      setIsLoading(false);
+      return;
+    }
+
+    // 이메일 인증이 필요한 경우
+    if (data.user && !data.session) {
+      setIsSuccess(true);
       setIsLoading(false);
       return;
     }
@@ -86,6 +94,33 @@ export default function SignupPage() {
         redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
+  }
+
+  if (isSuccess) {
+    return (
+      <div className="flex min-h-screen items-center justify-center px-4 py-8 bg-background">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl">이메일을 확인해주세요</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6 text-center">
+            <p className="text-muted-foreground">
+              회원가입이 완료되었습니다.
+              <br />
+              입력하신 이메일로 인증 링크를 발송했습니다.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              이메일의 인증 링크를 클릭하면 로그인할 수 있습니다.
+            </p>
+            <Link href="/login">
+              <Button variant="outline" className="w-full">
+                로그인 페이지로 이동
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
   }
 
   return (

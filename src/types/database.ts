@@ -39,6 +39,54 @@ export type ScreeningResultUpdate = Partial<
   Omit<ScreeningResult, "id" | "user_id" | "created_at">
 >;
 
+// Minitest
+export type Minitest = {
+  id: string;
+  test_type: string;
+  title: string;
+  description: string | null;
+  difficulty: string; // easy, medium, hard
+  duration_seconds: number;
+  category: string; // inattention, hyperactivity, executive_function
+  instructions: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type MinitestInsert = Omit<
+  Minitest,
+  "id" | "created_at" | "updated_at"
+>;
+
+export type MinitestUpdate = Partial<
+  Omit<Minitest, "id" | "created_at">
+>;
+
+// Minitest Item
+export type MinitestItem = {
+  id: string;
+  minitest_id: string;
+  item_number: number;
+  question_text: string;
+  question_type: string; // multiple_choice, input, sequence, timing
+  options: Record<string, string>[] | null;
+  correct_answer: string | number | boolean | Record<string, unknown>;
+  score_value: number;
+  hint: string | null;
+  explanation: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type MinitestItemInsert = Omit<
+  MinitestItem,
+  "id" | "created_at" | "updated_at"
+>;
+
+export type MinitestItemUpdate = Partial<
+  Omit<MinitestItem, "id" | "minitest_id" | "created_at">
+>;
+
 // Minitest Result
 export type MinitestResult = {
   id: string;
@@ -100,6 +148,16 @@ export type Database = {
         Row: ScreeningResult;
         Insert: ScreeningResultInsert;
         Update: ScreeningResultUpdate;
+      };
+      minitests: {
+        Row: Minitest;
+        Insert: MinitestInsert;
+        Update: MinitestUpdate;
+      };
+      minitest_items: {
+        Row: MinitestItem;
+        Insert: MinitestItemInsert;
+        Update: MinitestItemUpdate;
       };
       minitest_results: {
         Row: MinitestResult;

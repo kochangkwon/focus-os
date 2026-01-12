@@ -57,6 +57,11 @@ const config = {
         },
         success: 'hsl(var(--success))',
         warning: 'hsl(var(--warning))',
+        text: {
+          primary: 'hsl(var(--text-primary))',
+          secondary: 'hsl(var(--text-secondary))',
+          muted: 'hsl(var(--text-muted))',
+        },
       },
       fontSize: {
         xs: ['0.75rem', { lineHeight: '1.1' }],
