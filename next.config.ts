@@ -19,8 +19,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   generateEtags: true,
   productionBrowserSourceMaps: false,
-  // 성능 최적화
-  swcMinify: true,
   reactStrictMode: true,
   // 보안 헤더
   headers: async () => [
