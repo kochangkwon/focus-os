@@ -4,58 +4,79 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    /* KakaoTalk-inspired, ADHD-friendly color system */
+    --background: 0 0% 98%; /* #FAFAFA */
+    --background-soft: 220 14% 96%; /* #F3F4F6 */
+    --foreground: 221 39% 11%; /* #1F2937 (gray-800) */
+
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 221 39% 11%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --popover-foreground: 221 39% 11%;
+
+    /* Primary: Kakao Yellow */
+    --primary: 51 100% 50%; /* #FEE500 */
+    --primary-hover: 50 95% 51%; /* #FADA0A */
+    --primary-muted: 50 100% 90%; /* #FFF7CC */
+    --primary-foreground: 221 39% 11%; /* Dark text on yellow */
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 221 39% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%; /* #6B7280 (gray-500) */
+
+    --accent: 220 14% 96%;
+    --accent-foreground: 221 39% 11%;
+
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%; /* #22C55E */
+    --warning: 38 92% 50%; /* #F59E0B */
+
+    --border: 220 13% 91%; /* #E5E7EB */
+    --input: 220 13% 91%;
+    --ring: 51 100% 50%;
+
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 224 71% 4%;
+    --background-soft: 223 47% 8%;
+    --foreground: 213 31% 91%;
+
+    --card: 224 71% 7%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 224 71% 7%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 51 100% 50%;
+    --primary-hover: 50 95% 51%;
+    --primary-muted: 50 50% 20%;
+    --primary-foreground: 221 39% 11%;
+
+    --secondary: 223 47% 15%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 223 47% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 223 47% 15%;
+    --accent-foreground: 213 31% 91%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+
+    --border: 223 47% 18%;
+    --input: 223 47% 18%;
+    --ring: 51 100% 50%;
   }
 }
 
@@ -63,7 +84,47 @@
   * {
     @apply border-border;
   }
+
+  html {
+    @apply scroll-smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Message card style (KakaoTalk-inspired) */
+  .message-card {
+    @apply max-w-sm bg-white rounded-2xl px-4 py-3 shadow-sm border border-border;
+  }
+
+  /* Primary button (ADHD-friendly) */
+  .btn-primary {
+    @apply w-full bg-primary text-primary-foreground text-lg py-3 rounded-xl font-semibold
+           hover:bg-primary-hover transition-all duration-200 ease-out;
+  }
+
+  /* Selection card style */
+  .selection-card {
+    @apply bg-white border border-border rounded-xl px-4 py-4 text-left
+           hover:border-primary transition-all duration-200 cursor-pointer;
+  }
+
+  .selection-card[data-selected="true"] {
+    @apply border-primary bg-primary-muted;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Focus states for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
   }
 }

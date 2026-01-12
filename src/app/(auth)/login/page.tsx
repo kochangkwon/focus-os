@@ -59,7 +59,7 @@ export default function LoginPage() {
     router.refresh();
   }
 
-  async function handleOAuthLogin(provider: "google" | "apple") {
+  async function handleOAuthLogin(provider: "google" | "github") {
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
       provider,
@@ -70,7 +70,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <div className="flex min-h-screen items-center justify-center px-4 bg-background">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">로그인</CardTitle>
@@ -83,15 +83,15 @@ export default function LoginPage() {
               className="w-full"
               onClick={() => handleOAuthLogin("google")}
             >
-              Google로 계속하기
+              Google
             </Button>
             <Button
               type="button"
               variant="outline"
               className="w-full"
-              onClick={() => handleOAuthLogin("apple")}
+              onClick={() => handleOAuthLogin("github")}
             >
-              Apple로 계속하기
+              GitHub
             </Button>
           </div>
 

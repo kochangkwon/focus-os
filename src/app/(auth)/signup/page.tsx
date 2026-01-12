@@ -78,7 +78,7 @@ export default function SignupPage() {
     router.refresh();
   }
 
-  async function handleOAuthSignup(provider: "google" | "apple") {
+  async function handleOAuthSignup(provider: "google" | "github") {
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
       provider,
@@ -89,7 +89,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-8">
+    <div className="flex min-h-screen items-center justify-center px-4 py-8 bg-background">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">회원가입</CardTitle>
@@ -102,15 +102,15 @@ export default function SignupPage() {
               className="w-full"
               onClick={() => handleOAuthSignup("google")}
             >
-              Google로 계속하기
+              Google
             </Button>
             <Button
               type="button"
               variant="outline"
               className="w-full"
-              onClick={() => handleOAuthSignup("apple")}
+              onClick={() => handleOAuthSignup("github")}
             >
-              Apple로 계속하기
+              GitHub
             </Button>
           </div>
 
